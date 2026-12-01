@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>עוזר שיבוץ לנציגים</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="עוזר נציגים">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, fast work tool for a rep on a live call
+   IDEA: a dispatch desk: the chat on one side, the routing ticket it produces
+   PICTURE: the decision ticket (garage + transport) printed under each answer
+   COLOUR and TYPE: oxford blue band, white panels, magenta for the decision; Rubik for Hebrew
+   LAYOUT: chat column with example chips; rules panel beside it on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#fff,#0f1d42);--ink:light-dark(#0b1f4b,#e8edf8);--mute:light-dark(#55627f,#9fb0d4);--line:light-dark(#dde3f0,#22325e);--band:#0b1f4b;--acc:#e0115f;--ok:light-dark(#0b6b4f,#5fd3a8);--warn:light-dark(#9a5b00,#f0b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:10px max(5vw,16px)}
+header h1{margin:0;font-size:20px;line-height:1.2;font-weight:700}
+header p{margin:2px 0 0;color:#c9d4ee;font-size:13px}
+.wrap{max-width:960px;margin:0 auto;padding:12px max(3vw,10px)}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.chat{background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;height:calc(100vh - 90px);min-height:420px}
+.log{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-start;background:var(--band);color:#fff;border-bottom-right-radius:4px}
+.bot{align-self:flex-end;background:light-dark(#eef1f8,#16264f);border-bottom-left-radius:4px}
+.ticket{align-self:flex-end;width:min(100%,520px);border:2px solid var(--acc);border-radius:12px;padding:14px 16px;background:var(--panel)}
+.ticket h3{margin:0 0 10px;font-size:13px;color:var(--mute);font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{padding:6px 12px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
+.auth{background:var(--acc);color:#fff}.solo{background:var(--ok);color:light-dark(#fff,#062018)}.tow{background:var(--acc);color:#fff}.drv{background:var(--warn);color:light-dark(#fff,#201300)}.sch{background:var(--ok);color:light-dark(#fff,#062018)}.unk{background:var(--mute);color:#fff}
+.pac{background:var(--band);color:#fff;outline:1px solid light-dark(transparent,#4a5f99)}
+.ticket ul{margin:0;padding-inline-start:18px;color:var(--mute);font-size:15px}
+.scn{padding:8px 0;border-top:1px dashed var(--line)}.scn:first-of-type{border-top:0}.cond{margin:0 0 6px;font-weight:500}
+.check{margin-top:10px;color:var(--warn);font-weight:500;font-size:15px}
+.empty{color:var(--mute);margin:auto;text-align:center;max-width:40ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}.chips[hidden]{display:none}
+.chips button{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;min-height:34px;cursor:pointer;text-align:start}
+.chips button:hover{border-color:var(--acc)}
+form{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);align-items:flex-end}
+textarea{flex:1;font:inherit;font-size:16px;resize:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);min-height:48px;max-height:140px}
+textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.send{font:inherit;font-weight:700;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:0 20px;min-height:48px;cursor:pointer}
+.send:disabled{opacity:.5;cursor:default}
+.attach{font:inherit;font-size:26px;font-weight:400;line-height:1;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;min-width:48px;min-height:48px;cursor:pointer}
+.attach:hover{border-color:var(--acc)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;padding:8px 14px 0}.thumbs[hidden]{display:none}
+.thumb{position:relative}.thumb img{height:64px;width:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.thumb button{position:absolute;top:-6px;inset-inline-end:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;font-size:14px;line-height:24px;padding:0}
+.fchip{display:flex;align-items:center;gap:6px;height:64px;max-width:200px;padding:0 28px 0 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;overflow:hidden}.fchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg.me .fname{display:block;margin-top:6px;font-size:13px;opacity:.85}
+.msg.rich{white-space:normal}.rich p{margin:0 0 4px}.rich ul{margin:2px 0 6px;padding-inline-start:20px}.rich li{margin:2px 0}.rich br{display:block;content:"";margin-top:4px}
+.files a{display:inline-block;margin:8px 6px 0 0;padding:8px 14px;border-radius:10px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}
+.msg.me img{max-height:120px;max-width:160px;border-radius:8px;display:block;margin-top:6px}
+.chat.drag{outline:2px dashed var(--acc);outline-offset:-6px}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;align-self:start;font-size:14px;max-height:calc(100vh - 90px);overflow-y:auto}
+aside h2{margin:0 0 8px;font-size:16px}
+aside ol{margin:0 0 12px;padding-inline-start:18px;font-size:14px}
+aside li{margin-bottom:6px}
+aside .note{font-size:13px;color:var(--mute);margin:0}
+.reset{font:inherit;font-size:13px;background:none;border:1px solid var(--line);border-radius:10px;color:var(--mute);cursor:pointer;padding:0 12px;min-height:48px;white-space:nowrap}.reset[hidden]{display:none}
+@media(max-width:900px){.chat{height:calc(100vh - 80px)}}@media(max-width:600px){.msg{max-width:96%}header p{display:none}}
+@media(prefers-reduced-motion:no-preference){.msg,.ticket{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+
+/* phones: full-screen chat, examples scroll sideways, input above the home bar */
+.chat{height:calc(100dvh - 90px)}
+@media(max-width:600px){
+ header{padding:8px 12px}header h1{font-size:17px}
+ .wrap{padding:0}
+ .chat{border:0;border-radius:0;height:calc(100dvh - 41px);min-height:0}
+ .log{padding:12px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;padding:0 10px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}
+ .chips button{flex:0 0 auto;max-width:80vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ form{padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .send{padding:0 14px}.attach{min-width:44px}
+ .reset{font-size:0;min-width:44px;padding:0}.reset::before{content:"↺";font-size:22px;color:var(--ink)}
+ header p#sub{display:block;font-size:12px}
+ body:has(#sub) .chat{height:calc(100dvh - 60px)}
+ .thumbs{padding:8px 10px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>עוזר שיבוץ לנציגים</h1>
+  <p id="sub">לשימוש פנימי של נציגי התפעול בלבד. הנתונים פנימיים: לא להעביר החוצה.</p>
+</header>
+<div class="wrap">
+  <section class="chat" aria-label="צ'אט">
+    <div class="log" id="log" aria-live="polite"><p class="empty" id="empty">כתוב מקרה, או לחץ + כדי לצרף תמונה או קובץ.</p></div>
+    <div class="chips" id="chips">
+      <button type="button">סיטרואן פלאג אין, עלה לכביש 03/2021, 130 אלף ק"מ, בעיה בבלמים, הלקוח בנתניה</button>
+      <button type="button">לקוח בתפעולי יבש + רישוי + ביטוח, מגיע לו שינוע לטיפול?</button>
+      <button type="button">לקוח אומר שנדלקה לו נורת מנוע כתומה והרכב מקרטע</button>
+      <button type="button">תן לי מוסך מורשה של רנו באזור באר יעקב</button>
+      <button type="button">לקוח עשה תאונה באשדוד, צד ג' אשם אבל ברח בלי להשאיר פרטים</button>
+    </div>
+    <div class="thumbs" id="thumbs" hidden aria-label="תמונות שצורפו"></div>
+    <form id="form">
+      <button class="attach" id="attach" type="button" aria-label="צירוף תמונה או קובץ" title="צירוף תמונה או קובץ: לוח שעונים, נורה, כרטיס רכב, PDF, Word, Excel ועוד">+</button>
+      <input type="file" id="file" accept="image/*,.heic,.heif,.pdf,.docx,.xlsx,.pptx,.txt,.csv,.tsv,.json,.md,.xml,.html,.htm,.log,.eml" multiple hidden>
+      <textarea id="q" rows="1" placeholder="כתוב מקרה…" aria-label="הודעה לעוזר"></textarea>
+      <button class="send" id="send" type="submit">שלח</button>
+      <button class="reset" id="reset" type="button" hidden aria-label="שיחה חדשה" title="שיחה חדשה">שיחה חדשה</button>
+    </form>
+  </section>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id), log = $("log"), q = $("q"), send = $("send");
+const MAX_IMAGES = 4, IMG_EXT = /\.(jpe?g|png|webp|gif|bmp|avif|tiff?|ico|svg|heic|heif)$/i, TEXT_EXT = /\.(txt|csv|tsv|json|md|xml|html?|log|eml)$/i;
+let session = sessionStorage.getItem("session") || "", pending = [], busy = false;
+function bubble(cls, text){ $("empty")?.remove(); const d = document.createElement("div"); d.className = "msg " + cls; d.textContent = text; log.append(d); log.scrollTop = log.scrollHeight; return d; }
+async function toJpeg(src){
+  // Any image the browser can decode becomes a JPEG of at most 1600px: enough to read lights and card text.
+  let bmp;
+  try { bmp = await createImageBitmap(src); }
+  catch {
+    const url = URL.createObjectURL(src);
+    try { bmp = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; }); }
+    finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+  }
+  const w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight;
+  const k = Math.min(1, 1600 / Math.max(w, h));
+  const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height); bmp.close && bmp.close();
+  return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("toBlob")), "image/jpeg", 0.85));
+}
+async function unzip(buf){
+  const v = new DataView(buf), u8 = new Uint8Array(buf), out = {};
+  let e = buf.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error("not a zip");
+  let p = v.getUint32(e + 16, true); const n = v.getUint16(e + 10, true), dec = new TextDecoder();
+  for (let i = 0; i < n; i++) {
+    const method = v.getUint16(p + 10, true), csize = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), off = v.getUint32(p + 42, true);
+    const name = dec.decode(u8.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
+    if (!/\.xml$/.test(name)) continue;
+    const start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true), data = u8.subarray(start, start + csize);
+    out[name] = () => method === 0 ? Promise.resolve(dec.decode(data)) : new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+  }
+  return out;
+}
+const xml = s => new DOMParser().parseFromString(s, "application/xml");
+const byTag = (d, t) => [...d.getElementsByTagName(t)];
+async function officeText(file){
+  const z = await unzip(await file.arrayBuffer()), name = file.name.toLowerCase();
+  if (name.endsWith(".docx")) {
+    const d = xml(await z["word/document.xml"]());
+    return byTag(d, "w:p").map(p => byTag(p, "w:t").map(t => t.textContent).join("")).filter(Boolean).join("\n");
+  }
+  if (name.endsWith(".xlsx")) {
+    const ss = z["xl/sharedStrings.xml"] ? byTag(xml(await z["xl/sharedStrings.xml"]()), "si").map(si => byTag(si, "t").map(t => t.textContent).join("")) : [];
+    const sheets = Object.keys(z).filter(k => /^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort((a, b) => parseInt(a.match(/\d+/)) - parseInt(b.match(/\d+/)));
+    const parts = [];
+    for (const s of sheets) {
+      const rows = byTag(xml(await z[s]()), "row").map(r => byTag(r, "c").map(c => { const t = c.getAttribute("t"), vv = byTag(c, "v")[0]?.textContent ?? byTag(c, "t").map(x => x.textContent).join(""); return t === "s" ? (ss[+vv] ?? "") : vv; }).join(" | ")).filter(r => r.replace(/[\s|]/g, ""));
+      if (rows.length) parts.push("[גיליון " + s.match(/\d+/)[0] + "]\n" + rows.join("\n"));
+    }
+    return parts.join("\n\n");
+  }
+  if (name.endsWith(".pptx")) {
+    const slides = Object.keys(z).filter(k => /^ppt\/slides\/slide\d+\.xml$/.test(k)).sort((a, b) => parseInt(a.match(/\d+/)) - parseInt(b.match(/\d+/)));
+    const parts = [];
+    for (const s of slides) parts.push("[שקופית " + s.match(/\d+/)[0] + "] " + byTag(xml(await z[s]()), "a:t").map(t => t.textContent).join(" "));
+    return parts.join("\n");
+  }
+  throw new Error("unsupported");
+}
+function inline(el, s){
+  // **bold** only; everything else stays text.
+  s.split(/(\*\*[^*]+\*\*)/).forEach(part => { if (/^\*\*[^*]+\*\*$/.test(part)) { const st = document.createElement("strong"); st.textContent = part.slice(2, -2); el.append(st); } else if (part) el.append(part); });
+}
+function renderRich(el, text){
+  el.textContent = ""; el.classList.add("rich");
+  let ul = null;
+  for (const raw of text.replace(/\r/g, "").split("\n")) {
+    const line = raw.trimEnd(), m = line.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)$/);
+    if (m) { if (!ul) { ul = document.createElement("ul"); el.append(ul); } const li = document.createElement("li"); inline(li, m[1]); ul.append(li); continue; }
+    ul = null;
+    if (!line.trim()) { el.append(document.createElement("br")); continue; }
+    const p = document.createElement("p"); inline(p, line.replace(/^#+\s*/, "")); el.append(p);
+  }
+}
+const b64 = async blob => { const buf = new Uint8Array(await blob.arrayBuffer()); let s = ""; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000)); return btoa(s); };
+function renderThumbs(){
+  const t = $("thumbs"); t.textContent = ""; t.hidden = !pending.length;
+  pending.forEach((p, i) => {
+    const d = document.createElement("div"); d.className = "thumb";
+    if (p.url) { const img = document.createElement("img"); img.src = p.url; img.alt = p.name; d.append(img); }
+    else { const f = document.createElement("div"); f.className = "fchip"; f.title = p.name; const s = document.createElement("span"); s.textContent = "📄 " + p.name; f.append(s); d.append(f); }
+    const x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "הסרת " + p.name);
+    x.addEventListener("click", () => { if (p.url) URL.revokeObjectURL(p.url); pending.splice(i, 1); renderThumbs(); });
+    d.append(x); t.append(d);
+  });
+}
+async function addFiles(files){
+  for (const f of files) {
+    const name = f.name || "קובץ", low = name.toLowerCase();
+    try {
+      if (f.type.startsWith("image/") || IMG_EXT.test(low)) {
+        if (pending.filter(p => p.att.kind === "image").length >= MAX_IMAGES) { bubble("bot", "אפשר לצרף עד " + MAX_IMAGES + " תמונות בהודעה."); continue; }
+        const blob = await toJpeg(f); pending.push({name, url:URL.createObjectURL(blob), att:{kind:"image", mediaType:"image/jpeg", base64:await b64(blob)}});
+      } else if (low.endsWith(".pdf") || f.type === "application/pdf") {
+        if (f.size > 10 * 1024 * 1024) { bubble("bot", name + ": קובץ PDF עד 10MB."); continue; }
+        pending.push({name, att:{kind:"pdf", name, base64:await b64(f)}});
+      } else if (/\.(docx|xlsx|pptx)$/.test(low)) {
+        const text = await officeText(f); if (!text.trim()) throw new Error("empty"); pending.push({name, att:{kind:"text", name, text}});
+      } else if (TEXT_EXT.test(low) || f.type.startsWith("text/")) {
+        pending.push({name, att:{kind:"text", name, text:await f.text()}});
+      } else if (/\.(doc|xls|ppt)$/.test(low)) { bubble("bot", name + ": פורמט ישן. שמור כ-" + low.slice(-3) + "x או PDF ונסה שוב."); continue; }
+      else { bubble("bot", name + ": אפשר תמונה, PDF, Word, Excel, PowerPoint או קובץ טקסט."); continue; }
+    } catch (e) { bubble("bot", /\.hei[cf]$/.test(low) ? name + ": הדפדפן לא פותח HEIC. שלח צילום מסך או JPG." : name + ": לא הצלחתי לקרוא את הקובץ."); }
+  }
+  renderThumbs();
+}
+const ERRORS = {forbidden:"אין לך הרשאה. צריך להיכנס עם המייל שאושר.", daily_limit:"הגענו לתקרת ההוצאה היומית. נסה שוב מחר או פנה למי שמנהל את הצ'אט.", hourly_limit:"יותר מדי שאלות בשעה האחרונה. נסה שוב בעוד כמה דקות.", too_large:"הקבצים גדולים מדי.", api_error:"שגיאה מול Claude. נסה שוב.", server_error:"משהו השתבש בשרת. נסה שוב."};
+async function ask(text, attached){
+  if (busy || (!text.trim() && !attached.length)) return;
+  if (!text.trim()) text = attached.some(p => p.att.kind !== "image") ? "מה יש בקובץ?" : "מה יש בתמונה?";
+  const me = bubble("me", text);
+  for (const p of attached) { if (p.url) { const img = document.createElement("img"); img.src = p.url; img.alt = p.name; me.append(img); } else { const s = document.createElement("span"); s.className = "fname"; s.textContent = "📄 " + p.name; me.append(s); } }
+  busy = true; send.disabled = true; $("reset").hidden = false;
+  const out = bubble("bot", "חושב…");
+  try {
+    const r = await fetch("/api/chat", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({session, text, attachments:attached.map(p => p.att)})});
+    const d = await r.json().catch(() => ({error:"server_error"}));
+    if (!r.ok) { out.textContent = ERRORS[d.error] || ERRORS.server_error; return; }
+    session = d.session; sessionStorage.setItem("session", session);
+    renderRich(out, d.answer || "…");
+    if (d.files && d.files.length) { const w = document.createElement("div"); w.className = "files"; for (const f of d.files) { const a = document.createElement("a"); a.href = f.url; a.textContent = "הורדה: " + f.name; a.setAttribute("download", ""); w.append(a); } out.append(w); }
+  } catch { out.textContent = "אין חיבור לשרת. בדוק את האינטרנט ונסה שוב."; }
+  finally { busy = false; send.disabled = false; q.focus(); log.scrollTop = log.scrollHeight; }
+}
+$("form").addEventListener("submit", e => { e.preventDefault(); if (busy) return; const t = q.value, a = pending; q.value = ""; pending = []; renderThumbs(); ask(t, a); });
+q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } });
+$("attach").addEventListener("click", () => $("file").click());
+$("file").addEventListener("change", e => { addFiles([...e.target.files]); e.target.value = ""; });
+q.addEventListener("paste", e => { const fs = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith("image/")); if (fs.length) { e.preventDefault(); addFiles(fs); } });
+const chatEl = document.querySelector(".chat");
+chatEl.addEventListener("dragover", e => { if ([...e.dataTransfer.items].some(i => i.kind === "file")) { e.preventDefault(); chatEl.classList.add("drag"); } });
+chatEl.addEventListener("dragleave", e => { if (e.target === chatEl) chatEl.classList.remove("drag"); });
+chatEl.addEventListener("drop", e => { e.preventDefault(); chatEl.classList.remove("drag"); addFiles([...e.dataTransfer.files]); });
+$("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent.trim(), []); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+$("reset").addEventListener("click", () => { if (busy) return; fetch("/api/reset", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({session})}); session = ""; sessionStorage.removeItem("session"); log.innerHTML = '<p class="empty" id="empty">שיחה חדשה. כתוב מקרה.</p>'; $("reset").hidden = true; });
+}
+</script>
+</body>
+</html>

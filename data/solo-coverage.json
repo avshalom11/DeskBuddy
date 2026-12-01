@@ -1,0 +1,715 @@
+[
+  {
+    "block": 1,
+    "region": "דרום",
+    "raw": "אשדוד 10 קמ מחוץ לעיר",
+    "names": [
+      "אשדוד"
+    ],
+    "radiusKm": 10,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "ירושלים",
+    "raw": "ירושלים",
+    "names": [
+      "ירושלים"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "צפון",
+    "raw": "חיפה 10 קמ מחוץ לחיפה",
+    "names": [
+      "חיפה"
+    ],
+    "radiusKm": 10,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "מרכז",
+    "raw": "בני ברק",
+    "names": [
+      "בני ברק"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שרון",
+    "raw": "חדרה",
+    "names": [
+      "חדרה"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "ראשון לציון",
+    "names": [
+      "ראשון לציון"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "דרום",
+    "raw": "קריית גת 10 קמ מחוץ לעיר",
+    "names": [
+      "קריית גת"
+    ],
+    "radiusKm": 10,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "ירושלים",
+    "raw": "בית שמש 10 קמ מחוץ לעיר",
+    "names": [
+      "בית שמש"
+    ],
+    "radiusKm": 10,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "צפון",
+    "raw": "חצור / חצור הגלילית",
+    "names": [
+      "חצור",
+      "חצור הגלילית"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "מרכז",
+    "raw": "תל אביב",
+    "names": [
+      "תל אביב"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שרון",
+    "raw": "קיסריה",
+    "names": [
+      "קיסריה"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "חולון",
+    "names": [
+      "חולון"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "דרום",
+    "raw": "נתיבות 10קמ מחוץ לעיר",
+    "names": [
+      "נתיבות"
+    ],
+    "radiusKm": 10,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "צפון",
+    "raw": "כרמיאל 10 קמ מחוץ לעיר",
+    "names": [
+      "כרמיאל"
+    ],
+    "radiusKm": 10,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "מרכז",
+    "raw": "רמת גן",
+    "names": [
+      "רמת גן"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שרון",
+    "raw": "זיכרון יעקב",
+    "names": [
+      "זיכרון יעקב"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "יהוד",
+    "names": [
+      "יהוד"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "דרום",
+    "raw": "באר שבע",
+    "names": [
+      "באר שבע"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "צפון",
+    "raw": "מעלות והסביבה",
+    "names": [
+      "מעלות"
+    ],
+    "radiusKm": null,
+    "withSurroundings": true
+  },
+  {
+    "block": 1,
+    "region": "מרכז",
+    "raw": "בת ים",
+    "names": [
+      "בת ים"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שרון",
+    "raw": "יקום",
+    "names": [
+      "יקום"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "אור יהודה",
+    "names": [
+      "אור יהודה"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "דרום",
+    "raw": "אשקלון",
+    "names": [
+      "אשקלון"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "צפון",
+    "raw": "עפולה",
+    "names": [
+      "עפולה"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "מרכז",
+    "raw": "פתח תקווה 10 קמ מחוץ לעיר",
+    "names": [
+      "פתח תקווה"
+    ],
+    "radiusKm": 10,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שרון",
+    "raw": "כפר סבא 10 קמ מחוץ",
+    "names": [
+      "כפר סבא"
+    ],
+    "radiusKm": 10,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "צריפין",
+    "names": [
+      "צריפין"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "צפון",
+    "raw": "בית שאן",
+    "names": [
+      "בית שאן"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "מרכז",
+    "raw": "ראש העין",
+    "names": [
+      "ראש העין"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שרון",
+    "raw": "כב",
+    "names": [],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "אזור - בית דגן",
+    "names": [
+      "אזור",
+      "בית דגן"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "צפון",
+    "raw": "חמידה",
+    "names": [
+      "חמידה"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שרון",
+    "raw": "רעננה",
+    "names": [
+      "רעננה"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "בית דגן",
+    "names": [
+      "בית דגן"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "צפון",
+    "raw": "בית השיטה",
+    "names": [
+      "בית השיטה"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שרון",
+    "raw": "נתניה",
+    "names": [
+      "נתניה"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "לוד",
+    "names": [
+      "לוד"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "צפון",
+    "raw": "ניר דוד",
+    "names": [
+      "ניר דוד"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שרון",
+    "raw": "כפר יונה",
+    "names": [
+      "כפר יונה"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "רמלה",
+    "names": [
+      "רמלה"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שרון",
+    "raw": "גבעת עדה",
+    "names": [
+      "גבעת עדה"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "מודיעין",
+    "names": [
+      "מודיעין"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שרון",
+    "raw": "בנימינה",
+    "names": [
+      "בנימינה"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "שוהם",
+    "names": [
+      "שוהם"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שרון",
+    "raw": "תל מונד",
+    "names": [
+      "תל מונד"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "אייפורט סיטי",
+    "names": [
+      "אייפורט סיטי"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שרון",
+    "raw": "הרצליה",
+    "names": [
+      "הרצליה"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "פלמחים",
+    "names": [
+      "פלמחים"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "רחובות בלבד",
+    "names": [
+      "רחובות"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "רמלה באר יעקב והסביבה",
+    "names": [
+      "רמלה",
+      "באר יעקב"
+    ],
+    "radiusKm": null,
+    "withSurroundings": true
+  },
+  {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "שילת",
+    "names": [
+      "שילת"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "דרום",
+    "raw": "נתיבות",
+    "names": [
+      "נתיבות"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "ירושלים",
+    "raw": "נווה אילן",
+    "names": [
+      "נווה אילן"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "שרון",
+    "raw": "כפר קאסם",
+    "names": [
+      "כפר קאסם"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "שפלה",
+    "raw": "בן שמן",
+    "names": [
+      "בן שמן"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "דרום",
+    "raw": "משמר הנגב",
+    "names": [
+      "משמר הנגב"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "ירושלים",
+    "raw": "מבשרת ציון",
+    "names": [
+      "מבשרת ציון"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "שפלה",
+    "raw": "צפריה",
+    "names": [
+      "צפריה"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "דרום",
+    "raw": "מושבים קיבוצים מחוץ לאשקלון אשדוד קריית גת",
+    "names": [
+      "אשקלון",
+      "אשדוד",
+      "קריית גת"
+    ],
+    "radiusKm": 10,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "ירושלים",
+    "raw": "ביתר עלית",
+    "names": [
+      "ביתר עלית"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "שפלה",
+    "raw": "זיתן",
+    "names": [
+      "זיתן"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "ירושלים",
+    "raw": "מחות לבית שמש מעל 10 קמ",
+    "names": [
+      "בית שמש"
+    ],
+    "radiusKm": 10,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "שפלה",
+    "raw": "מצליח",
+    "names": [
+      "מצליח"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "שפלה",
+    "raw": "יציץ נען",
+    "names": [
+      "יציץ נען"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "שפלה",
+    "raw": "כפר רות",
+    "names": [
+      "כפר רות"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "שפלה",
+    "raw": "לפיד",
+    "names": [
+      "לפיד"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "שפלה",
+    "raw": "מבוא חורון",
+    "names": [
+      "מבוא חורון"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "שפלה",
+    "raw": "חדיד",
+    "names": [
+      "חדיד"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "שפלה",
+    "raw": "כפר אורנים",
+    "names": [
+      "כפר אורנים"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "שפלה",
+    "raw": "שלהבים",
+    "names": [
+      "שלהבים"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
+    "block": 2,
+    "region": "שפלה",
+    "raw": "מודיעין עלית",
+    "names": [
+      "מודיעין עלית"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  }
+]

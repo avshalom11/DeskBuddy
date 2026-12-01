@@ -1,0 +1,26 @@
+{
+  "theft_report": {
+    "name": "טופס דיווח גניבה",
+    "file": "templates/theft_report_form.docx"
+  },
+  "app_company": {
+    "name": "טופס חיבור לאפליקציה של החברה",
+    "file": "templates/apps/company_app_form.pdf"
+  },
+  "app_byd": {
+    "name": "טופס אפליקציה של BYD",
+    "file": "templates/apps/byd_app_form.pdf"
+  },
+  "app_geely": {
+    "name": "טופס אפליקציה של ג'ילי (EX5)",
+    "file": "templates/apps/geely_app_form.pdf"
+  },
+  "app_zeekr": {
+    "name": "טופס אפליקציה של זיקר",
+    "file": "templates/apps/zeekr_app_form.pdf"
+  },
+  "app_lynkco": {
+    "name": "טופס אפליקציה של לינק אנד קו",
+    "file": "templates/apps/lynkco_app_form.pdf"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "source": "נוהל חיבור לאפליקציות, דצמבר 2026",
+  "email": "apps@company.example",
+  "steps": [
+    "במעמד המסירה, הנציג שמוסר את הרכב נותן ללקוח את הטפסים",
+    "הלקוח ממלא את הטפסים ושולח אותם לנציג",
+    "הנציג מעביר את הטפסים לתיבת האפליקציות apps@company.example"
+  ],
+  "business_days_note": "ימי עסקים: ראשון עד חמישי, בלי חגים",
+  "brands": [
+    {
+      "id": "xpeng",
+      "name": "אקספנג",
+      "aliases": [
+        "אקספנג",
+        "xpeng",
+        "אקס פנג"
+      ],
+      "status": "connect",
+      "forms": [
+        "app_company"
+      ],
+      "days": 7,
+      "from": "קבלת הטפסים"
+    },
+    {
+      "id": "tesla",
+      "name": "טסלה",
+      "aliases": [
+        "טסלה",
+        "tesla"
+      ],
+      "status": "connect",
+      "forms": [
+        "app_company"
+      ],
+      "days": 7,
+      "from": "קבלת הטפסים"
+    },
+    {
+      "id": "seres",
+      "name": "סרס",
+      "aliases": [
+        "סרס",
+        "seres"
+      ],
+      "status": "connect",
+      "forms": [
+        "app_company"
+      ],
+      "days": 7,
+      "from": "קבלת הטפסים"
+    },
+    {
+      "id": "byd",
+      "name": "BYD",
+      "aliases": [
+        "byd",
+        "בי.ווי.די",
+        "ביוידי",
+        "בי ווי די"
+      ],
+      "status": "connect",
+      "forms": [
+        "app_byd",
+        "app_company"
+      ],
+      "days": 21,
+      "from": "קבלת הטפסים"
+    },
+    {
+      "id": "geely",
+      "name": "ג'ילי",
+      "aliases": [
+        "ג'ילי",
+        "גילי",
+        "geely",
+        "ex5"
+      ],
+      "status": "connect",
+      "forms": [
+        "app_geely",
+        "app_company"
+      ],
+      "days": 7,
+      "from": "אישור הלינק על ידי הלקוח",
+      "extra": "אחרי קבלת הטפסים נשלח ללקוח לינק, והוא צריך לאשר אותו. לפעמים החיבור מתעכב כי הלקוח לא אישר את הלינק"
+    },
+    {
+      "id": "zeekr",
+      "name": "זיקר",
+      "aliases": [
+        "זיקר",
+        "zeekr"
+      ],
+      "status": "connect",
+      "forms": [
+        "app_zeekr",
+        "app_company"
+      ],
+      "days": 7,
+      "from": "קבלת הטפסים"
+    },
+    {
+      "id": "lynkco",
+      "name": "לינק אנד קו",
+      "aliases": [
+        "לינק אנד קו",
+        "לינק&קו",
+        "לינק אנד קואו",
+        "lynk",
+        "lynk&co",
+        "lynk & co",
+        "link and co"
+      ],
+      "status": "connect",
+      "forms": [
+        "app_lynkco",
+        "app_company"
+      ],
+      "days": 7,
+      "from": "קבלת הטפסים"
+    },
+    {
+      "id": "changan",
+      "name": "צ'אנגן",
+      "aliases": [
+        "צ'אנגן",
+        "צאנגן",
+        "changan"
+      ],
+      "status": "pending",
+      "note": "יצרן חדש. עדיין בבירורים מול היבואן לגבי אפליקציה. יעודכן כשיהיה חדש"
+    },
+    {
+      "id": "chery",
+      "name": "צ'רי",
+      "aliases": [
+        "צ'רי",
+        "צרי",
+        "chery"
+      ],
+      "status": "none",
+      "note": "אין אפליקציה לליסינג"
+    }
+  ]
+}

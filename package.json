@@ -1,0 +1,20 @@
+{
+  "name": "leasing-rep-assistant",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts",
+    "extract:coverage": "python3 -I scripts/extract_solo_coverage.py",
+    "chat": "tsx src/cli.ts",
+    "extract:directory": "python3 -I scripts/extract_directory.py",
+    "anonymize": "python3 -I scripts/anonymize/anonymize.py",
+    "check:clean": "python3 -I scripts/anonymize/verify_clean.py",
+    "check:structure": "python3 -I scripts/anonymize/verify_structure.py",
+    "serve": "tsx src/server.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "source": "הסבר של נציג תפעול ותיק, נובמבר 2026",
+  "about": "ניידות שירות הן טכנאים שמסתובבים באזורים ונותנים שירותים שונים ללקוחות",
+  "arrival": {
+    "same_day": "מתאמים, והניידת מגיעה במהלך היום, לרוב עד 17:00 לכל המאוחר",
+    "within_3h": "הניידת מגיעה תוך עד 3 שעות מרגע ההזמנה"
+  },
+  "services": [
+    {
+      "id": "wipers",
+      "label": "החלפת מגבים קדמיים או אחוריים",
+      "arrival": "same_day",
+      "hint": "Front or rear wiper blades need replacing.",
+      "dry": false
+    },
+    {
+      "id": "bulbs",
+      "label": "החלפת נורות קדמיות או אחוריות (לא לד)",
+      "arrival": "same_day",
+      "hint": "A front or rear bulb is out and it is NOT an LED light.",
+      "dry": false
+    },
+    {
+      "id": "led_bulbs",
+      "label": "נורות לד",
+      "arrival": null,
+      "not_covered": "ניידת השירות לא מחליפה נורות לד",
+      "hint": "The light that is out is LED."
+    },
+    {
+      "id": "key_battery",
+      "label": "סוללה לשלט הרכב",
+      "arrival": "same_day",
+      "hint": "The car key fob / remote needs a battery.",
+      "dry": false
+    },
+    {
+      "id": "battery_no_start",
+      "label": "הרכב לא מניע (מצבר)",
+      "arrival": "within_3h",
+      "hint": "The car does not start and needs a new 12V battery.",
+      "dry": "הנעה בלבד, בלי החלפת מצבר",
+      "wet_note": "החלפת מצבר"
+    },
+    {
+      "id": "flat_tire",
+      "label": "פנצ'ר: עזרה בהחלפה לגלגל רזרבי או בשימוש בערכת ניפוח",
+      "arrival": "within_3h",
+      "hint": "Flat tyre: help fitting the spare wheel or using the inflation kit.",
+      "dry": true
+    },
+    {
+      "id": "winter_check",
+      "label": "בדיקת חורף",
+      "arrival": "same_day",
+      "hint": "The customer asks for a winter check (בדיקת חורף) of the car."
+    }
+  ],
+  "by_deal": {
+    "wet": "all",
+    "rental": "all",
+    "dry": "rescue_only",
+    "dry_no_maintenance": "none"
+  },
+  "dry_note": "ביבש מגיעה ניידת רק לחילוץ: הנעה (בלי החלפת מצבר) ועזרה בפנצ'ר, תוך עד 3 שעות מרגע ההזמנה",
+  "winter_check": {
+    "single": {
+      "label": "רכב אחד (אדם פרטי)",
+      "steps": [
+        "פותחים ניידת שירות שלנו",
+        "רושמים לה: בדיקת חורף"
+      ]
+    },
+    "company": {
+      "label": "חברה גדולה עם כמה רכבים",
+      "how": "ניידת שירות עם קצין בטיחות בודקים את כל הרכבים ביום מרוכז, במקום אחד",
+      "steps": [
+        "החברה יוצרת קשר עם מנהל תיק הלקוח שלה (מ\"ל). אם צריך, עוזרים להם ליצור איתו קשר",
+        "מנהל התיק מדבר עם האחראי על ניידות השירות, והם מתאמים מול החברה יום מרוכז להגעת הניידת עם קצין הבטיחות",
+        "בסיום החברה מקבלת חתימה על הבדיקה"
+      ]
+    },
+    "ask": "לבדוק: זה רכב אחד של אדם פרטי, או חברה גדולה עם כמה רכבים?",
+    "note_on_contacts": "שם האחראי על ניידות השירות לא נשמר כאן. הוא בקובץ הפרטי data/raw/procedure_contacts.json.",
+    "applies_to": [
+      "wet",
+      "rental"
+    ],
+    "not_entitled": "בדיקת חורף מגיעה רק בעסקת רטוב או השכרה. בעסקה הזו לא מגיעה",
+    "ask_deal": "מה סוג העסקה? בדיקת חורף מגיעה רק ברטוב או בהשכרה",
+    "common": "רוב הבקשות לבדיקת חורף מגיעות מצה\"ל (חברה עם כמה רכבים)"
+  }
+}

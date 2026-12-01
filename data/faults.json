@@ -1,0 +1,255 @@
+{
+  "source": "מייל מאושר על ידי המחלקה הטכנית, נובמבר 2026",
+  "categories": {
+    "drive_urgent": {
+      "label": "בלת\"ם בנסיעה",
+      "instruction": "טיפול דחוף שלא מתוכנן. הלקוח יכול לנסוע בעצמו למוסך."
+    },
+    "tow_urgent": {
+      "label": "בלת\"ם בגרירה",
+      "instruction": "טיפול דחוף שלא מתוכנן. לא לנסוע עם הרכב, פותחים גרירה."
+    },
+    "exception": {
+      "label": "חריגה",
+      "instruction": "לא דחוף כמו בלת\"ם, אבל לא כדאי לחכות לזמינות: לתאם כניסה למוסך תוך שבוע, או בשבועיים הקרובים."
+    },
+    "scheduled": {
+      "label": "לפי זמינות",
+      "instruction": "לא דחוף. קובעים לפי התאריכים הפנויים במערכת."
+    }
+  },
+  "faults": [
+    {
+      "id": "ac_not_working_summer",
+      "category": "drive_urgent",
+      "label": "מזגן לא עובד או עובד לסירוגין (בקיץ בלבד)",
+      "hint": "Air conditioning not working or intermittent, ONLY during summer. Outside summer this rule does not apply: use unknown."
+    },
+    {
+      "id": "check_engine_orange_drives_above_60",
+      "category": "drive_urgent",
+      "label": "נורת ניהול מנוע כתומה עם שינוי בנסיעה, אבל הרכב נוסע מעל 60-70 קמ\"ש",
+      "hint": "Orange/amber check-engine light, car feels different (weak, jerking) but still reaches above 60-70 km/h. Ask the max speed if unknown."
+    },
+    {
+      "id": "check_engine_orange_below_50",
+      "category": "tow_urgent",
+      "label": "נורת ניהול מנוע כתומה והרכב לא עובר 50 קמ\"ש",
+      "hint": "Orange check-engine light and the car cannot exceed 50 km/h."
+    },
+    {
+      "id": "check_engine_orange_50_to_60",
+      "category": null,
+      "label": "נורת ניהול מנוע כתומה והרכב מגיע ל-50 עד 60 קמ\"ש",
+      "hint": "Orange check-engine light, max speed between 50 and 60 km/h. Not defined by the technical department.",
+      "note": "המקרה הזה לא מוגדר במייל של הטכני. צריך להתייעץ עם המחלקה הטכנית."
+    },
+    {
+      "id": "check_engine_red",
+      "category": "tow_urgent",
+      "label": "נורת ניהול מנוע בצבע אדום",
+      "hint": "Red check-engine light."
+    },
+    {
+      "id": "brakes_noise_customer_ok",
+      "category": "scheduled",
+      "label": "רעש, חריקה או רעידות בבלמים, הרכב בולם, והלקוח לא מתנגד לתיאום לפי זמינות",
+      "hint": "Brakes squeak, make noise or vibrate, the car brakes normally, and the customer is fine with a regular appointment. If you do not know whether the customer is worried to keep driving, ask."
+    },
+    {
+      "id": "brakes_noise_customer_worried",
+      "category": "drive_urgent",
+      "label": "רעש, חריקה או רעידות בבלמים, הרכב בולם, והלקוח חושש לנסוע כך",
+      "hint": "Brakes squeak, make noise or vibrate, the car brakes normally, but the customer said they are afraid to keep driving like this."
+    },
+    {
+      "id": "brake_light_red_or_not_braking",
+      "category": "tow_urgent",
+      "label": "נורת בלמים אדומה או שהרכב לא בולם",
+      "hint": "Red brake warning light, or the car does not brake properly."
+    },
+    {
+      "id": "windshield_cracked",
+      "category": "drive_urgent",
+      "label": "שמשה קדמית סדוקה",
+      "hint": "Cracked front windshield."
+    },
+    {
+      "id": "right_mirror_cracked",
+      "category": "drive_urgent",
+      "label": "מראה ימין סדוקה",
+      "hint": "Right side mirror cracked but still present."
+    },
+    {
+      "id": "right_mirror_missing",
+      "category": "tow_urgent",
+      "label": "אין מראה ימין בכלל (נשברה)",
+      "hint": "Right side mirror missing / broken off entirely."
+    },
+    {
+      "id": "left_mirror_cracked_or_missing",
+      "category": "tow_urgent",
+      "label": "מראה שמאל לא קיימת או סדוקה",
+      "hint": "Left (driver side) mirror cracked or missing."
+    },
+    {
+      "id": "headlight_or_taillight_broken",
+      "category": "drive_urgent",
+      "label": "פנס קדמי או אחורי שבור",
+      "hint": "Front or rear light broken (not working / smashed). A crack only in the light housing is light_cracked."
+    },
+    {
+      "id": "light_cracked",
+      "category": "scheduled",
+      "label": "סדק בפנסים",
+      "hint": "Crack in a light housing, light still works."
+    },
+    {
+      "id": "passenger_seatbelt_faulty",
+      "category": "drive_urgent",
+      "label": "חגורת בטיחות של נוסעים בלבד לא תקינה, לאחר ניידת",
+      "hint": "Seatbelt of a passenger seat (not the driver) is faulty.",
+      "note": "קודם שולחים ניידת שירות. רק אם הניידת לא פתרה, זה בלת\"ם בנסיעה."
+    },
+    {
+      "id": "driver_seatbelt_faulty",
+      "category": "tow_urgent",
+      "label": "חגורת בטיחות של הנהג לא תקינה",
+      "hint": "Driver's seatbelt is faulty."
+    },
+    {
+      "id": "urea_light_after_refill_km_counting_down",
+      "category": "drive_urgent",
+      "label": "נורת אוריאה דלוקה גם אחרי מילוי, וספירת הק\"מ יורדת",
+      "hint": "AdBlue/urea warning stays on after refilling and the remaining-km countdown keeps running. The car still starts."
+    },
+    {
+      "id": "urea_light_car_wont_start",
+      "category": "tow_urgent",
+      "label": "נורת אוריאה והרכב לא מניע",
+      "hint": "Urea/AdBlue warning and the car does not start."
+    },
+    {
+      "id": "window_wont_close",
+      "category": "drive_urgent",
+      "label": "חלון לא נסגר ונשאר פתוח (חשש לגניבה)",
+      "hint": "A window will not close and stays open."
+    },
+    {
+      "id": "doors_wont_open",
+      "category": "drive_urgent",
+      "label": "דלתות לא נפתחות",
+      "hint": "Doors (other than the driver door from inside) do not open."
+    },
+    {
+      "id": "driver_door_wont_open_from_inside",
+      "category": "tow_urgent",
+      "label": "דלת הנהג לא נפתחת מבפנים",
+      "hint": "Driver's door cannot be opened from the inside."
+    },
+    {
+      "id": "door_wont_close_opens_while_driving",
+      "category": "tow_urgent",
+      "label": "דלת לא נסגרת ונפתחת בנסיעה",
+      "hint": "A door does not latch and opens while driving."
+    },
+    {
+      "id": "wheel_four_nuts",
+      "category": "drive_urgent",
+      "label": "נסיעה על גלגל עם ארבעה אומים במקום חמישה",
+      "hint": "A wheel has four lug nuts instead of five.",
+      "note": "אפשר גם ביום שלמחרת."
+    },
+    {
+      "id": "engine_temp_light",
+      "category": "tow_urgent",
+      "label": "נורת חום מנוע נדלקה",
+      "hint": "Engine temperature / overheating warning light came on."
+    },
+    {
+      "id": "airbag_red_light",
+      "category": "tow_urgent",
+      "label": "נורת כרית אוויר אדומה דלוקה",
+      "hint": "Red airbag warning light is on."
+    },
+    {
+      "id": "accident_not_drivable",
+      "category": "tow_urgent",
+      "label": "רכב אחרי תאונה, פגיעה חזיתית או אחורית, לא בר נסיעה",
+      "hint": "After a front or rear collision and the car is not drivable."
+    },
+    {
+      "id": "accident_scratch_only",
+      "category": "scheduled",
+      "label": "תאונה עם שפשוף, כל החלקים שלמים ואין שינוי בנסיעה",
+      "hint": "Minor accident: scratches only, all parts intact, no change in driving."
+    },
+    {
+      "id": "smoke_from_engine",
+      "category": "tow_urgent",
+      "label": "יוצא עשן מהמנוע",
+      "hint": "Smoke coming from the engine."
+    },
+    {
+      "id": "hood_wont_open",
+      "category": "scheduled",
+      "label": "מכסה המנוע לא נפתח",
+      "hint": "Hood / bonnet will not open."
+    },
+    {
+      "id": "multimedia_not_working",
+      "category": "scheduled",
+      "label": "מולטימדיה לא עובדת (כשהשליטה במיזוג היא בכפתורים ולא במסך)",
+      "hint": "Multimedia screen not working, and the AC is controlled by physical buttons. If the AC is controlled only via the screen, use one of the multimedia_ac_by_screen_* ids."
+    },
+    {
+      "id": "multimedia_ac_by_screen_summer",
+      "category": "drive_urgent",
+      "label": "מולטימדיה לא עובדת והמיזוג נשלט דרך המסך, בקיץ",
+      "hint": "Multimedia not working, the AC is controlled only via the screen, and it is summer (judge by today's date)."
+    },
+    {
+      "id": "multimedia_ac_by_screen_customer_cant_cope",
+      "category": "drive_urgent",
+      "label": "מולטימדיה לא עובדת והמיזוג נשלט דרך המסך, לא בקיץ, והלקוח לא יכול בלי מזגן",
+      "hint": "Same, outside summer, and the customer says he cannot manage without the AC."
+    },
+    {
+      "id": "multimedia_ac_by_screen_not_summer",
+      "category": "scheduled",
+      "label": "מולטימדיה לא עובדת והמיזוג נשלט דרך המסך, לא בקיץ, והלקוח לא העלה קושי",
+      "hint": "Same, outside summer, and the customer did not raise a difficulty. If he says he cannot manage without the AC, use multimedia_ac_by_screen_customer_cant_cope."
+    },
+    {
+      "id": "reverse_sensors_or_camera",
+      "category": "scheduled",
+      "label": "חיישני רוורס או מצלמת רוורס תקולים",
+      "hint": "Parking sensors or reverse camera faulty.",
+      "note": "מטפל: ספק רונגד. ניידת עד בית הלקוח תוך 72 שעות (מצלמות רוורס מקוריות)"
+    },
+    {
+      "id": "periodic_service",
+      "category": "scheduled",
+      "label": "תיאום טיפול ללא חריגה או איפוס נורת טיפול",
+      "hint": "Booking a periodic service that is not overdue, or resetting the service reminder light."
+    },
+    {
+      "id": "tpms_light_stays_on",
+      "category": "scheduled",
+      "label": "חיישן אוויר בצמיגים לא נכבה",
+      "hint": "Tyre pressure (TPMS) warning will not turn off."
+    },
+    {
+      "id": "radar_sensors",
+      "category": "scheduled",
+      "label": "חיישני רדאר (או רונגד)",
+      "hint": "Radar / ADAS / driver-assist sensor warning or calibration (collision warning, blind spot, lane assist lights), with no body damage.",
+      "note": "מטפל: ספק רונגד. ניידת עד בית הלקוח תוך 72 שעות (נורת רדאר בלי נזק פח)"
+    }
+  ],
+  "exception_windows": {
+    "within_week": "לתאם כניסה למוסך תוך שבוע",
+    "within_two_weeks": "לתאם כניסה למוסך בשבועיים הקרובים"
+  },
+  "estimate_note": "הערכה של הבוט לפי התיאור. התקלה לא מוגדרת בנוהל של המחלקה הטכנית. אם יש ספק, להתייעץ איתם."
+}
