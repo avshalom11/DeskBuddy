@@ -26,23 +26,22 @@
       "hint": "Air conditioning not working or intermittent, ONLY during summer. Outside summer this rule does not apply: use unknown."
     },
     {
+      "id": "check_engine_orange_no_change",
+      "category": "scheduled",
+      "label": "נורת ניהול מנוע כתומה, הרכב נוסע רגיל (בלי שינוי בנסיעה)",
+      "hint": "Orange check-engine light (assume orange unless the rep says red) and the car drives normally, no change in driving. If you do not know whether the driving changed, ask."
+    },
+    {
       "id": "check_engine_orange_drives_above_60",
       "category": "drive_urgent",
-      "label": "נורת ניהול מנוע כתומה עם שינוי בנסיעה, אבל הרכב נוסע מעל 60-70 קמ\"ש",
-      "hint": "Orange/amber check-engine light, car feels different (weak, jerking) but still reaches above 60-70 km/h. Ask the max speed if unknown."
+      "label": "נורת ניהול מנוע כתומה עם שינוי בנסיעה, אבל הרכב נוסע מעל 60 קמ\"ש",
+      "hint": "Orange check-engine light, the car feels different (weak, jerking) but still goes above 60 km/h. Ask the max speed if unknown."
     },
     {
-      "id": "check_engine_orange_below_50",
+      "id": "check_engine_orange_up_to_60",
       "category": "tow_urgent",
-      "label": "נורת ניהול מנוע כתומה והרכב לא עובר 50 קמ\"ש",
-      "hint": "Orange check-engine light and the car cannot exceed 50 km/h."
-    },
-    {
-      "id": "check_engine_orange_50_to_60",
-      "category": null,
-      "label": "נורת ניהול מנוע כתומה והרכב מגיע ל-50 עד 60 קמ\"ש",
-      "hint": "Orange check-engine light, max speed between 50 and 60 km/h. Not defined by the technical department.",
-      "note": "המקרה הזה לא מוגדר במייל של הטכני. צריך להתייעץ עם המחלקה הטכנית."
+      "label": "נורת ניהול מנוע כתומה עם שינוי בנסיעה, והרכב לא עובר 60 קמ\"ש",
+      "hint": "Orange check-engine light, the driving changed and the car cannot go above 60 km/h."
     },
     {
       "id": "check_engine_red",

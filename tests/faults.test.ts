@@ -16,9 +16,9 @@ const expected: Record<string, string | null> = {
   engine_temp_light: "tow_urgent",
   smoke_from_engine: "tow_urgent",
   check_engine_red: "tow_urgent",
-  check_engine_orange_below_50: "tow_urgent",
+  check_engine_orange_no_change: "scheduled",
+  check_engine_orange_up_to_60: "tow_urgent",
   check_engine_orange_drives_above_60: "drive_urgent",
-  check_engine_orange_50_to_60: null,
   right_mirror_cracked: "drive_urgent",
   right_mirror_missing: "tow_urgent",
   left_mirror_cracked_or_missing: "tow_urgent",
@@ -45,10 +45,11 @@ test("notes are passed to the rep", () => {
   assert.ok(decideFault("wheel_four_nuts").instructions.some((i) => i.includes("למחרת")));
 });
 
-test("undefined case tells the rep to consult technical", () => {
-  const d = decideFault("check_engine_orange_50_to_60");
-  assert.equal(d.found, true);
-  assert.ok(d.instructions.some((i) => i.includes("טכנית")));
+test("check-engine light: no change in driving is by availability; a change splits at 60 km/h", () => {
+  assert.equal(decideFault("check_engine_orange_no_change").category, "scheduled");
+  assert.equal(decideFault("check_engine_orange_drives_above_60").category, "drive_urgent");
+  assert.equal(decideFault("check_engine_orange_up_to_60").category, "tow_urgent");
+  assert.equal(decideFault("check_engine_orange_no_change", undefined, "10:00", { category: "drive_urgent" }).category, "scheduled");
 });
 
 test("unknown id -> not found, consult technical", () => {
@@ -76,7 +77,7 @@ test("unknown fault: the bot's estimate is used and marked; exception has a book
 
 test("an estimate never overrides the procedure; undefined procedure entries take it", () => {
   assert.equal(decideFault("engine_temp_light", undefined, "10:00", { category: "scheduled" }).category, "tow_urgent");
-  assert.equal(decideFault("check_engine_orange_50_to_60", undefined, "10:00", { category: "drive_urgent" }).estimated, true);
+  assert.equal(decideFault("unknown", undefined, "10:00", { category: "drive_urgent" }).estimated, true);
   const tow = decideFault("unknown", "תפעולי רטוב", "10:00", { category: "tow_urgent" });
   assert.equal(tow.tow_orders!.length, 2);
 });

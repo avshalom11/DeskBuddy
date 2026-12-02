@@ -21,7 +21,7 @@
    "color": "כתום, ולפעמים אדום",
    "meaning": "תקלה במנוע או במערכת הפליטה. כתומה מהבהבת חמורה יותר מכתומה קבועה",
    "manual_says": "כתומה: אפשר להמשיך בזהירות ולהגיע למוסך בקרוב. אדומה: לעצור ולהזמין עזרה",
-   "procedure": "classify_fault: check_engine_* לפי המהירות שהרכב מגיע אליה; אדומה = check_engine_red"
+   "procedure": "classify_fault: בלי צבע = כתומה. בלי שינוי בנסיעה = check_engine_orange_no_change; שינוי בנסיעה = לפי המהירות (מעל 60 או עד 60); אדומה = check_engine_red"
   },
   {
    "id": "oil_pressure",
