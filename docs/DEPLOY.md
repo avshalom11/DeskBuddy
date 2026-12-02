@@ -30,7 +30,7 @@ npm run serve
 
 ## שלב 2: Cloudflare Tunnel
 1. ב-Cloudflare נכנסים ל-Zero Trust → Networks → Tunnels → Create a tunnel (סוג Cloudflared).
-2. נותנים שם, למשל `rep-assistant`, ומתקינים את ה-connector לפי ההוראות למחשב Windows (פקודה אחת עם token).
+2. נותנים שם, למשל `deskbuddy`, ומתקינים את ה-connector לפי ההוראות למחשב Windows (פקודה אחת עם token).
 3. ב-Public hostname: בוחרים תת-דומיין, למשל `bot.your-domain.com`, ו-Service: `HTTP` → `localhost:8787`.
 
 ## שלב 3: Cloudflare Access (הכניסה עם מייל)

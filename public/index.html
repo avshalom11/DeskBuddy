@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>עוזר שיבוץ לנציגים</title>
+<title>Buddy · DeskBuddy</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0b1f4b">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="עוזר נציגים">
+<meta name="apple-mobile-web-app-title" content="Buddy">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -90,12 +90,12 @@ aside .note{font-size:13px;color:var(--mute);margin:0}
 </head>
 <body>
 <header>
-  <h1>עוזר שיבוץ לנציגים</h1>
+  <h1>Buddy <span style="font-weight:400;opacity:.7;font-size:.75em">· DeskBuddy</span></h1>
   <p id="sub">לשימוש פנימי של נציגי התפעול בלבד. הנתונים פנימיים: לא להעביר החוצה.</p>
 </header>
 <div class="wrap">
   <section class="chat" aria-label="צ'אט">
-    <div class="log" id="log" aria-live="polite"><p class="empty" id="empty">כתוב מקרה, או לחץ + כדי לצרף תמונה או קובץ.</p></div>
+    <div class="log" id="log" aria-live="polite"><p class="empty" id="empty"><b>היי, אני Buddy 👋</b><br>החבר שיושב לידך בעמדה. שאל אותי מה שתרצה: תקלה, מוסך, עסקה או נוהל. אין שאלה מיותרת.</p></div>
     <div class="chips" id="chips">
       <button type="button">סיטרואן פלאג אין, עלה לכביש 03/2021, 130 אלף ק"מ, בעיה בבלמים, הלקוח בנתניה</button>
       <button type="button">לקוח בתפעולי יבש + רישוי + ביטוח, מגיע לו שינוע לטיפול?</button>
@@ -107,7 +107,7 @@ aside .note{font-size:13px;color:var(--mute);margin:0}
     <form id="form">
       <button class="attach" id="attach" type="button" aria-label="צירוף תמונה או קובץ" title="צירוף תמונה או קובץ: לוח שעונים, נורה, כרטיס רכב, PDF, Word, Excel ועוד">+</button>
       <input type="file" id="file" accept="image/*,.heic,.heif,.pdf,.docx,.xlsx,.pptx,.txt,.csv,.tsv,.json,.md,.xml,.html,.htm,.log,.eml" multiple hidden>
-      <textarea id="q" rows="1" placeholder="כתוב מקרה…" aria-label="הודעה לעוזר"></textarea>
+      <textarea id="q" rows="1" placeholder="כתוב מקרה…" aria-label="הודעה ל-Buddy"></textarea>
       <button class="send" id="send" type="submit">שלח</button>
       <button class="reset" id="reset" type="button" hidden aria-label="שיחה חדשה" title="שיחה חדשה">שיחה חדשה</button>
     </form>
@@ -251,7 +251,7 @@ chatEl.addEventListener("dragleave", e => { if (e.target === chatEl) chatEl.clas
 chatEl.addEventListener("drop", e => { e.preventDefault(); chatEl.classList.remove("drag"); addFiles([...e.dataTransfer.files]); });
 $("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent.trim(), []); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
-$("reset").addEventListener("click", () => { if (busy) return; fetch("/api/reset", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({session})}); session = ""; sessionStorage.removeItem("session"); log.innerHTML = '<p class="empty" id="empty">שיחה חדשה. כתוב מקרה.</p>'; $("reset").hidden = true; });
+$("reset").addEventListener("click", () => { if (busy) return; fetch("/api/reset", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({session})}); session = ""; sessionStorage.removeItem("session"); log.innerHTML = '<p class="empty" id="empty"><b>היי, אני Buddy 👋</b><br>החבר שיושב לידך בעמדה. שאל אותי מה שתרצה: תקלה, מוסך, עסקה או נוהל. אין שאלה מיותרת.</p>'; $("reset").hidden = true; });
 }
 </script>
 </body>

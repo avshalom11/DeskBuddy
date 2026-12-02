@@ -1,6 +1,6 @@
-# עוזר AI לנציגי תפעול בליסינג
+# DeskBuddy
 
-צ'אט שעונה לנציג מוקד, בזמן שיחה, מה עושים עכשיו: גוררים או נוסעים, לאיזה מוסך משבצים, מי משנע, מה מגיע ללקוח לפי העסקה שלו, ואיזה נוהל חל. בעברית, בקצרה, כמו עמית ותיק שיושב ליד.
+**הכירו את Buddy: החבר שיושב לידך בעמדה.** עוזר AI לנציגי תפעול בליסינג, שעונה לנציג, בזמן שיחה, מה עושים עכשיו: מה הדחיפות של התקלה לפי הנוהל, גוררים או נוסעים, לאיזה מוסך משבצים, מי משנע, מה מגיע ללקוח לפי העסקה שלו, ואיזה נוהל חל. בעברית, בקצרה ובחום, כמו אח גדול ותיק שאפשר לשאול אותו הכול.
 
 ![הדגמה: נציג כותב מקרה ומצרף תמונה של לוח שעונים, והבוט עונה לפי הנהלים (נתונים בדויים)](assets/demo.gif)
 
@@ -150,4 +150,4 @@ soffice --headless --convert-to xls fake.xlsx
 
 ## In English
 
-An assistant for call-centre reps at a car-leasing company. Procedures were scattered across emails, Excel sheets and forms; this puts them in one chat that answers in Hebrew during a live call. Claude (via tool use) understands the rep and asks for missing details, while deterministic TypeScript rules make every decision (garage and transport routing, fault urgency, deal entitlements, procedure steps), so the model cannot invent a procedure. Procedures are JSON data files, real company data (including the company's name) stays in an ignored folder, with an anonymized demo copy in the repo, and 226 tests cover the rules, tools, server and privacy checks. Built by a leasing operations rep with 3.5 years on the job.
+DeskBuddy (the chat is called Buddy) is a warm, big-brother-style assistant for call-centre reps at a car-leasing company. Procedures were scattered across emails, Excel sheets and forms; this puts them in one chat that answers in Hebrew during a live call. Claude (via tool use) understands the rep and asks for missing details, while deterministic TypeScript rules make every decision (garage and transport routing, fault urgency, deal entitlements, procedure steps), so the model cannot invent a procedure. Procedures are JSON data files, real company data (including the company's name) stays in an ignored folder, with an anonymized demo copy in the repo, and 226 tests cover the rules, tools, server and privacy checks. Built by a leasing operations rep with 3.5 years on the job.
