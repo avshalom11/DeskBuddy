@@ -10,7 +10,8 @@
     "anonymize": "python3 -I scripts/anonymize/anonymize.py",
     "check:clean": "python3 -I scripts/anonymize/verify_clean.py",
     "check:structure": "python3 -I scripts/anonymize/verify_structure.py",
-    "serve": "tsx src/server.ts"
+    "serve": "tsx src/server.ts",
+    "start": "tsx --env-file=.env src/server.ts"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

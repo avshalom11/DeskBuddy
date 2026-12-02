@@ -3,3 +3,6 @@ node_modules/
 data/raw/
 *.xls
 *.xlsx
+
+# Secrets: API key and allowed emails
+.env

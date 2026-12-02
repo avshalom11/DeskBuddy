@@ -17,16 +17,13 @@
 4. המחשב צריך להיות דלוק ומחובר בזמן שהעובדים עובדים.
 
 ## שלב 1: להריץ את השרת
-ב-PowerShell בתיקיית הפרויקט:
-```
-$env:ANTHROPIC_API_KEY="sk-ant-..."
-$env:ALLOWED_EMAILS="worker1@company.co.il,worker2@company.co.il,worker3@company.co.il"
-$env:DAILY_USD_LIMIT="5"
-npm run serve
-```
+1. בתיקיית הפרויקט מעתיקים את `.env.example` לקובץ חדש בשם `.env` (הקובץ לא עולה ל-GitHub).
+2. ממלאים בו את מפתח ה-API ואת המיילים של העובדים.
+3. ב-PowerShell בתיקיית הפרויקט: `npm start`
+
 צריך להופיע `Listening on http://127.0.0.1:8787` ו-`Real data from data/raw`.
 
-בדיקה מקומית בלי Cloudflare (רק אצלך, לא לעובדים): `$env:ACCESS_REQUIRED="0"` ואז לפתוח http://127.0.0.1:8787.
+בדיקה מקומית בלי Cloudflare (רק אצלך, לא לעובדים): מורידים את ה-# מהשורה `ACCESS_REQUIRED=0` ב-`.env`, מפעילים, ופותחים http://127.0.0.1:8787. לפני שמחברים את Cloudflare מחזירים את ה-#.
 
 ## שלב 2: Cloudflare Tunnel
 1. ב-Cloudflare נכנסים ל-Zero Trust → Networks → Tunnels → Create a tunnel (סוג Cloudflared).
