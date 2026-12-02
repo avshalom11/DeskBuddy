@@ -32,6 +32,11 @@ test("no Cloudflare Access email, or an email not on the list: forbidden", async
   assert.equal((await fetch(base + "/", { headers: asRep })).status, 200);
 });
 
+test("behind Cloudflare Access the page has a logout link", async () => {
+  const html = await (await fetch(base + "/", { headers: asRep })).text();
+  assert.match(html, /href="\/cdn-cgi\/access\/logout"/);
+});
+
 test("chat runs the assistant on the server and returns download links for offered forms", async () => {
   const r = await fetch(base + "/api/chat", { method: "POST", headers: asRep, body: JSON.stringify({ text: "טפסים לזיקר" }) });
   const d = (await r.json()) as { answer: string; session: string; files: { url: string }[]; cost: number };

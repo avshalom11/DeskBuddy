@@ -76,9 +76,11 @@ export function createApp(o: ServerOptions): Server {
   const hourlyLimit = o.userHourlyLimit ?? 120;
   const page = () => {
     const html = readFileSync(new URL("public/index.html", ROOT), "utf-8");
-    return o.demo
-      ? html.replace(/<p id="sub">[^<]*<\/p>/, '<p id="sub">גרסת הדגמה: כל אנשי הקשר, הניידים והמיילים בדויים.</p>')
-      : html;
+    if (o.demo) return html.replace(/<p id="sub">[^<]*<\/p>/, '<p id="sub">גרסת הדגמה: כל אנשי הקשר, הניידים והמיילים בדויים.</p>');
+    // Behind Cloudflare Access: a logout link (Access serves /cdn-cgi/access/logout on the same host).
+    return o.accessRequired === false
+      ? html
+      : html.replace("</header>", '<a id="logout" href="/cdn-cgi/access/logout">התנתקות</a>\n</header>');
   };
   const STATIC: Record<string, string> = {
     "/manifest.webmanifest": "application/manifest+json",
