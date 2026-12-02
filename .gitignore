@@ -6,3 +6,6 @@ data/raw/
 
 # Secrets: API key and allowed emails
 .env
+
+# Usage log (who asked, tokens, cost)
+logs/

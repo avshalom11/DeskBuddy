@@ -15,10 +15,11 @@
  *   USER_HOURLY_LIMIT    questions per user per hour (default 120)
  */
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, appendFileSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
 import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
-import { Assistant, estimateCost, type ImageInput, type ImageType, type PdfInput } from "./ai/assistant.ts";
+import { Assistant, estimateCost, type ImageInput, type ImageType, type PdfInput, type Usage } from "./ai/assistant.ts";
 import { loadAppData, type AppData } from "./app/setup.ts";
 import { DOWNLOADS, filesFromToolCalls } from "./app/files.ts";
 
@@ -37,6 +38,8 @@ export interface ServerOptions {
   userHourlyLimit?: number;
   demo?: boolean; // public demo: made-up data, banner on the page
   fetchFn?: typeof fetch; // tests
+  usageLogPath?: string; // CSV, one row per answer (no question text)
+  logToConsole?: boolean;
 }
 
 type Attachment =
@@ -69,6 +72,20 @@ async function readBody(req: IncomingMessage): Promise<string> {
 export function createApp(o: ServerOptions): Server {
   const sessions = new Map<string, Session>();
   const hourly = new Map<string, number[]>(); // email -> timestamps
+  // One line per answer: who, tokens and cost. Never the question text.
+  const logUsage = (who: string, u: Usage, cost: number) => {
+    const at = new Date().toISOString();
+    const row = [at.slice(0, 10), at.slice(11, 19), who, u.input_tokens, u.cache_creation_input_tokens ?? 0, u.cache_read_input_tokens ?? 0, u.output_tokens, cost.toFixed(5)];
+    if (o.logToConsole) console.log(`${row[1]} ${who}: in ${row[3]}, cache write ${row[4]}, cache read ${row[5]}, out ${row[6]}  $${cost.toFixed(4)}  (today $${spentUsd.toFixed(3)})`);
+    if (!o.usageLogPath) return;
+    try {
+      mkdirSync(dirname(o.usageLogPath), { recursive: true });
+      if (!existsSync(o.usageLogPath)) appendFileSync(o.usageLogPath, "date,time_utc,user,input,cache_write,cache_read,output,usd\n");
+      appendFileSync(o.usageLogPath, row.join(",") + "\n");
+    } catch {
+      /* logging must never break a reply */
+    }
+  };
   let spentDay = "";
   let spentUsd = 0;
   const model = o.model ?? "claude-haiku-5-5";
@@ -175,6 +192,7 @@ export function createApp(o: ServerOptions): Server {
         const answer = await s.assistant.ask(text, blocks.slice(0, 5));
         const cost = estimateCost(s.assistant.model, s.assistant.lastUsage) ?? 0;
         spentUsd += cost;
+        logUsage(email, s.assistant.lastUsage, cost);
         return json(res, 200, { session: id, answer, files: filesFromToolCalls(s.assistant.lastToolCalls), cost });
       }
 
@@ -207,6 +225,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     accessRequired: process.env.ACCESS_REQUIRED !== "0",
     dailyUsdLimit: Number(process.env.DAILY_USD_LIMIT ?? 5),
     userHourlyLimit: Number(process.env.USER_HOURLY_LIMIT ?? 120),
+    usageLogPath: process.env.USAGE_LOG ?? "logs/usage.csv",
+    logToConsole: true,
   });
   const port = Number(process.env.PORT ?? 8787);
   const host = process.env.HOST ?? "127.0.0.1"; // 127.0.0.1 behind Cloudflare Tunnel on the same machine

@@ -3,6 +3,11 @@ import assert from "node:assert/strict";
 import type { AddressInfo } from "node:net";
 import { createApp } from "../src/server.ts";
 import { loadAppData } from "../src/app/setup.ts";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const usageLog = join(mkdtempSync(join(tmpdir(), "usage-")), "usage.csv");
 
 // Fake Claude: first call asks for app_connection, second answers. Counts calls.
 let calls = 0;
@@ -19,7 +24,7 @@ const fetchFn = (async (_u: string, init: { body: string }) => {
   );
 }) as unknown as typeof fetch;
 
-const app = createApp({ apiKey: "k", data: loadAppData(), allowedEmails: ["rep@company.co.il"], fetchFn, dailyUsdLimit: 0.0002, userHourlyLimit: 100 });
+const app = createApp({ apiKey: "k", data: loadAppData(), allowedEmails: ["rep@company.co.il"], fetchFn, dailyUsdLimit: 0.0002, userHourlyLimit: 100, usageLogPath: usageLog });
 await new Promise<void>((r) => app.listen(0, "127.0.0.1", r));
 const base = `http://127.0.0.1:${(app.address() as AddressInfo).port}`;
 after(() => app.close());
@@ -74,4 +79,12 @@ test("demo mode never loads data/raw and marks the page as a demo", async () => 
   const html = await (await fetch(`http://127.0.0.1:${(demo.address() as AddressInfo).port}/`)).text();
   demo.close();
   assert.match(html, /גרסת הדגמה/);
+});
+
+test("every answer is logged with user, tokens and cost, never the question", () => {
+  const rows = readFileSync(usageLog, "utf-8").trim().split("\n");
+  assert.equal(rows[0], "date,time_utc,user,input,cache_write,cache_read,output,usd");
+  assert.ok(rows.length >= 2);
+  assert.match(rows[1], /,rep@company\.co\.il,/);
+  assert.doesNotMatch(readFileSync(usageLog, "utf-8"), /זיקר/);
 });
