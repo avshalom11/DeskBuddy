@@ -8,6 +8,17 @@
 
 **[נסו את הצ'אט](https://claude.ai/artifact/8qiTa3uHYJQe8WA6Xsypca)**: נתונים בדויים, וצריך חשבון Claude.
 
+## שתי גרסאות
+
+| | גרסת הדגמה (ציבורית) | גרסת עבודה (פנימית) |
+|---|---|---|
+| נתונים | בדויים | אמיתיים: מוסכים, אנשי קשר, טפסים ונהלים |
+| איפה רצה | עמוד ב-claude.ai | שרת Node.js (`npm start`) עם מפתח Claude API ו-Haiku 5.5 |
+| מי נכנס | כל מי שיש לו חשבון Claude | רק נציגים מורשים: כניסה עם קוד חד-פעמי למייל (Cloudflare Access), דרך Cloudflare Tunnel |
+| עלות | על חשבון המבקר | לפי שימוש, עם תקרה יומית, מגבלת שאלות לנציג ורישום עלות לכל תשובה |
+
+גרסת העבודה כבר רצה ונמצאת בשימוש ניסיוני. הקוד שלה הוא אותו קוד שבמאגר: הנתונים האמיתיים נשמרים מחוץ ל-git, וכאן מופיעים רק הנתונים הבדויים. ההוראות להקמה ב-[docs/DEPLOY.md](docs/DEPLOY.md).
+
 ## למה בניתי את זה
 
 אני עובד כנציג תפעול בחברת ליסינג כבר שלוש וחצי שנים. הידע שנציג צריך כדי לענות ללקוח נכון מפוזר היום בהרבה מקומות: נהלים במיילים, קבצי Excel עם עשרות גיליונות, טפסים, הודעות שמחדדות נוהל ישן, ודברים שעוברים מפה לאוזן. נציג חדש, ולפעמים גם ותיק, שרוצה לדעת מה לעשות במקרה מסוים צריך לחפש בין מיילים וקבצים, בזמן שהלקוח מחכה על הקו.
@@ -150,4 +161,4 @@ soffice --headless --convert-to xls fake.xlsx
 
 ## In English
 
-DeskBuddy (the chat is called Buddy) is a warm, big-brother-style assistant for call-centre reps at a car-leasing company. Procedures were scattered across emails, Excel sheets and forms; this puts them in one chat that answers in Hebrew during a live call. Claude (via tool use) understands the rep and asks for missing details, while deterministic TypeScript rules make every decision (garage and transport routing, fault urgency, deal entitlements, procedure steps), so the model cannot invent a procedure. Procedures are JSON data files, real company data (including the company's name) stays in an ignored folder, with an anonymized demo copy in the repo, and 226 tests cover the rules, tools, server and privacy checks. Built by a leasing operations rep with 3.5 years on the job.
+DeskBuddy (the chat is called Buddy) is a warm, big-brother-style assistant for call-centre reps at a car-leasing company. It runs in two versions: a public demo on made-up data, and a working internal version on real data, served by a Node.js server on the Claude API (Haiku 5.5) behind Cloudflare Tunnel and Cloudflare Access email login, with daily cost caps and per-answer usage logging. Procedures were scattered across emails, Excel sheets and forms; this puts them in one chat that answers in Hebrew during a live call. Claude (via tool use) understands the rep and asks for missing details, while deterministic TypeScript rules make every decision (garage and transport routing, fault urgency, deal entitlements, procedure steps), so the model cannot invent a procedure. Procedures are JSON data files, real company data (including the company's name) stays in an ignored folder, with an anonymized demo copy in the repo, and 226 tests cover the rules, tools, server and privacy checks. Built by a leasing operations rep with 3.5 years on the job.
