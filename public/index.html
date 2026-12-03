@@ -234,10 +234,13 @@ async function ask(text, attached){
   const out = bubble("bot", "חושב…");
   try {
     const r = await fetch("/api/chat", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({session, text, attachments:attached.map(p => p.att)})});
-    const d = await r.json().catch(() => ({error:"server_error"}));
+    const raw = await r.text();
+    let d; try { d = JSON.parse(raw); } catch { d = null; }
+    if (!d) { out.textContent = r.redirected || /<html/i.test(raw) ? "החיבור פג. רענן את העמוד והתחבר שוב עם קוד מהמייל." : `קיבלתי תשובה לא תקינה מהשרת (קוד ${r.status}). נסה שוב.`; return; }
     if (!r.ok) { out.textContent = ERRORS[d.error] || ERRORS.server_error; return; }
     session = d.session; sessionStorage.setItem("session", session);
-    renderRich(out, d.answer || "…");
+    if (!d.answer) { out.textContent = "Buddy לא החזיר תשובה הפעם. נסה לנסח שוב."; return; }
+    renderRich(out, d.answer);
     if (d.files && d.files.length) { const w = document.createElement("div"); w.className = "files"; for (const f of d.files) { const a = document.createElement("a"); a.href = f.url; a.textContent = "הורדה: " + f.name; a.setAttribute("download", ""); w.append(a); } out.append(w); }
   } catch { out.textContent = "אין חיבור לשרת. בדוק את האינטרנט ונסה שוב."; }
   finally { busy = false; send.disabled = false; q.focus(); log.scrollTop = log.scrollHeight; }
