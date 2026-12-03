@@ -246,7 +246,7 @@ async function ask(text, attached){
   finally { busy = false; send.disabled = false; q.focus(); log.scrollTop = log.scrollHeight; }
 }
 $("form").addEventListener("submit", e => { e.preventDefault(); if (busy) return; const t = q.value, a = pending; q.value = ""; pending = []; renderThumbs(); ask(t, a); });
-q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } });
+// Enter adds a new line; only the send button sends.
 $("attach").addEventListener("click", () => $("file").click());
 $("file").addEventListener("change", e => { addFiles([...e.target.files]); e.target.value = ""; });
 q.addEventListener("paste", e => { const fs = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith("image/")); if (fs.length) { e.preventDefault(); addFiles(fs); } });
