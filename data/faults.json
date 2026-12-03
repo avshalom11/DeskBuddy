@@ -51,21 +51,22 @@
     },
     {
       "id": "brakes_noise_customer_ok",
-      "category": "scheduled",
-      "label": "רעש, חריקה או רעידות בבלמים, הרכב בולם, והלקוח לא מתנגד לתיאום לפי זמינות",
-      "hint": "Brakes squeak, make noise or vibrate, the car brakes normally, and the customer is fine with a regular appointment. If you do not know whether the customer is worried to keep driving, ask."
+      "category": "exception",
+      "label": "רעש, חריקה או רעידות בבלימה, הרכב בולם, והלקוח לא מפחד לנסוע",
+      "hint": "Brakes squeak, make noise or the car shakes when braking, the car still brakes, and the customer is not afraid to keep driving: an exception booked within a week. If you do not know whether the customer is afraid to drive, ask.",
+      "window": "within_week"
     },
     {
       "id": "brakes_noise_customer_worried",
       "category": "drive_urgent",
-      "label": "רעש, חריקה או רעידות בבלמים, הרכב בולם, והלקוח חושש לנסוע כך",
-      "hint": "Brakes squeak, make noise or vibrate, the car brakes normally, but the customer said they are afraid to keep driving like this."
+      "label": "רעש, חריקה או רעידות בבלימה, הרכב בולם, אבל הלקוח מפחד לנסוע",
+      "hint": "Brakes squeak, make noise or the car shakes when braking, the car still brakes, but the customer is afraid to keep driving: בלת\"ם בנסיעה (never tow while the car brakes)."
     },
     {
-      "id": "brake_light_red_or_not_braking",
+      "id": "brakes_not_braking",
       "category": "tow_urgent",
-      "label": "נורת בלמים אדומה או שהרכב לא בולם",
-      "hint": "Red brake warning light, or the car does not brake properly."
+      "label": "הרכב לא בולם (או בולם חלש מאוד, הדוושה שוקעת)",
+      "hint": "The car does not brake, or barely brakes. This is the ONLY brake case that is towed. A red brake light while the car still brakes is not towed: classify by whether the customer is afraid to drive."
     },
     {
       "id": "windshield_cracked",

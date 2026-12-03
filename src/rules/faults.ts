@@ -1,4 +1,5 @@
 import catalog from "../../data/faults.json" with { type: "json" };
+import dealsCatalog from "../../data/deals.json" with { type: "json" };
 import { dealKind, isSelfManaged } from "./deals.ts";
 import { towOrders, type TowOrder } from "./towing.ts";
 
@@ -29,6 +30,7 @@ export interface FaultDecision {
   source: string;
   tow_orders?: TowOrder[]; // when towing: the two orders to open
   self_managed?: string; // the deal gives nothing: the customer handles the fault himself
+  deal_check?: string; // something the rep must check in the deal before acting (e.g. Appendix A)
   estimated?: boolean; // true when the category is the bot's estimate, not the procedure
   window?: string; // exception: the booking window, in Hebrew
 }
@@ -58,6 +60,7 @@ export function decideFault(faultId: string, dealName?: string, time?: string, e
     return d;
   }
   if (d.category === "tow_urgent") d.tow_orders = towOrders(kind, { context: "fault", time });
+  if (kind === "dry" && faultId.startsWith("brakes_")) d.deal_check = DRY_BRAKES_CHECK;
   return d;
 }
 
@@ -74,6 +77,7 @@ function applyEstimate(d: FaultDecision, e: FaultEstimate): FaultDecision {
   };
 }
 
+const DRY_BRAKES_CHECK: string = (dealsCatalog.categories as any).dry.brakes_check;
 const WINDOWS = catalog.exception_windows as Record<ExceptionWindow, string>;
 
 function decideFaultOnly(faultId: string): FaultDecision {
@@ -81,7 +85,8 @@ function decideFaultOnly(faultId: string): FaultDecision {
   if (!f) return UNKNOWN;
 
   const instructions: string[] = [];
-  if (f.category) instructions.push(CATEGORIES[f.category].instruction);
+  const window = f.category === "exception" ? WINDOWS[(f as { window?: ExceptionWindow }).window ?? "within_two_weeks"] : undefined;
+  if (f.category) instructions.push(window ?? CATEGORIES[f.category].instruction);
   if (f.note) instructions.push(f.note);
   if (!f.category && !f.note) instructions.push(...UNKNOWN.instructions);
 
@@ -91,6 +96,7 @@ function decideFaultOnly(faultId: string): FaultDecision {
     categoryLabel: f.category ? CATEGORIES[f.category].label : null,
     label: f.label,
     instructions,
+    ...(window ? { window } : {}),
     source: catalog.source,
   };
 }

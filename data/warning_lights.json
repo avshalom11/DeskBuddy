@@ -81,7 +81,7 @@
    "color": "אדום",
    "meaning": "בלם יד מורם, נוזל בלמים נמוך, או תקלה במערכת הבלמים",
    "manual_says": "קודם לוודא שבלם היד משוחרר. אם עדיין דולקת: לעצור ולא לנסוע",
-   "procedure": "classify_fault: brake_light_red_or_not_braking"
+   "procedure": "classify_fault: לשאול אם הרכב בולם. לא בולם = brakes_not_braking (גרירה). בולם = לפי האם הלקוח מפחד לנסוע (brakes_noise_*)"
   },
   {
    "id": "abs",
@@ -93,7 +93,7 @@
    "color": "כתום",
    "meaning": "מערכת ה-ABS לא פועלת. הבלמים עובדים, אבל בלי מניעת נעילה",
    "manual_says": "לנסוע בזהירות ולבדוק בקרוב. ABS ביחד עם נורת בלמים אדומה = חמור, לא לנסוע",
-   "procedure": "לבד: לא בנוהל: הבוט מעריך דחיפות (classify_fault unknown + estimate). עם נורת בלמים אדומה: brake_light_red_or_not_braking"
+   "procedure": "לבד: לא בנוהל: הבוט מעריך דחיפות (classify_fault unknown + estimate). עם נורת בלמים אדומה: לשאול אם הרכב בולם (לא בולם = brakes_not_braking)"
   },
   {
    "id": "airbag",
@@ -169,7 +169,7 @@
    "color": "כתום",
    "meaning": "הרפידות שחוקות",
    "manual_says": "להחליף בקרוב",
-   "procedure": "כמו רעש בבלמים: לפי זמינות, אלא אם הלקוח חושש לנסוע (brakes_noise_*)"
+   "procedure": "כמו רעש בבלמים: חריגה תוך שבוע, ואם הלקוח מפחד לנסוע בלת\"ם בנסיעה (brakes_noise_*)"
   },
   {
    "id": "glow_plug",
@@ -437,7 +437,7 @@
    "color": "כתום (אדום = חמור)",
    "meaning": "הבלימה הרגנרטיבית לא עובדת טוב. דוושת הבלם עלולה להיות קשה ומרחק הבלימה ארוך יותר",
    "manual_says": "לנסוע בזהירות ולבדוק. עם נורת בלמים אדומה: לא לנסוע",
-   "procedure": "עם נורת בלמים אדומה: brake_light_red_or_not_braking. לבד: לא בנוהל: הבוט מעריך דחיפות (classify_fault unknown + estimate)"
+   "procedure": "עם נורת בלמים אדומה: לשאול אם הרכב בולם (לא בולם = brakes_not_braking). לבד: לא בנוהל: הבוט מעריך דחיפות (classify_fault unknown + estimate)"
   },
   {
    "id": "lv_battery",

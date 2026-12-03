@@ -511,6 +511,16 @@
     "withSurroundings": false
   },
   {
+    "block": 1,
+    "region": "שפלה",
+    "raw": "נס ציונה (תוספת ידנית: אוטוורקס משנעים גם מנס ציונה)",
+    "names": [
+      "נס ציונה"
+    ],
+    "radiusKm": null,
+    "withSurroundings": false
+  },
+  {
     "block": 2,
     "region": "דרום",
     "raw": "נתיבות",

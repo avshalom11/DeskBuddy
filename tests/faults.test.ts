@@ -9,7 +9,7 @@ test("catalog ids are unique", () => {
 });
 
 test("every category in the catalog is a known one", () => {
-  for (const f of FAULTS) assert.ok([null, "drive_urgent", "tow_urgent", "scheduled"].includes(f.category), f.id);
+  for (const f of FAULTS) assert.ok([null, "drive_urgent", "tow_urgent", "exception", "scheduled"].includes(f.category), f.id);
 });
 
 const expected: Record<string, string | null> = {
@@ -29,7 +29,7 @@ const expected: Record<string, string | null> = {
   headlight_or_taillight_broken: "drive_urgent",
   light_cracked: "scheduled",
   tpms_light_stays_on: "scheduled",
-  brakes_noise_customer_ok: "scheduled",
+  brakes_noise_customer_ok: "exception",
   brakes_noise_customer_worried: "drive_urgent",
   multimedia_not_working: "scheduled",
   multimedia_ac_by_screen_summer: "drive_urgent",
@@ -84,4 +84,15 @@ test("an estimate never overrides the procedure; undefined procedure entries tak
 
 test("unknown without estimate asks the model to classify", () => {
   assert.match(decideFault("unknown").instructions[0], /estimate/);
+});
+
+test("brakes: tow only when the car does not brake; noise is a one-week exception; dry deals check Appendix A", () => {
+  assert.equal(decideFault("brakes_not_braking").category, "tow_urgent");
+  const noise = decideFault("brakes_noise_customer_ok");
+  assert.equal(noise.category, "exception");
+  assert.match(noise.window ?? noise.instructions.join(" "), /שבוע/);
+  assert.equal(decideFault("brakes_noise_customer_worried").category, "drive_urgent");
+  assert.match(decideFault("brakes_noise_customer_ok", "תפעולי יבש + רישוי + ביטוח").deal_check ?? "", /נספח א'/);
+  assert.match(decideFault("brakes_not_braking", "תפעולי יבש פרימיום + ביטוח + רישוי").deal_check ?? "", /נספח א'/);
+  assert.equal(decideFault("brakes_noise_customer_ok", "תפעולי רטוב").deal_check, undefined);
 });

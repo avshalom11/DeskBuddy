@@ -59,3 +59,9 @@ test("moshav up to 10 km from Ashkelon -> Solo", () => {
 test("the typo cell 'כב' is not treated as a city", () => {
   assert.equal(decideTransport(SOLO, "כב", coverage).provider, "branch_driver");
 });
+
+test("Nes Ziona is in Solo coverage (Autoworks transports from there too)", () => {
+  const d = decideTransport(SOLO, "נס ציונה", coverage);
+  assert.equal(d.provider, "solo");
+  assert.equal(d.needsConfirmation, false);
+});
