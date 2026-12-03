@@ -134,3 +134,19 @@ test("cost estimate uses cache prices", () => {
   assert.ok(Math.abs(c - (1000 * 0.1 + 500 * 0.5 + 9000 * 0.01) / 1e6) < 1e-12);
   assert.equal(estimateCost("other-model", { input_tokens: 1, output_tokens: 1 }), null);
 });
+
+test("an empty reply is retried once with a nudge, then falls back to asking for details", async () => {
+  const reply = (text: string) =>
+    new Response(JSON.stringify({ content: text ? [{ type: "text", text }] : [], stop_reason: "end_turn", usage: { input_tokens: 1, output_tokens: 1 } }), { status: 200 });
+  let n = 0;
+  const bodies: string[] = [];
+  const once = (async (_u: string, init: { body: string }) => { bodies.push(init.body); return reply(n++ === 0 ? "" : "באיזה אזור לחפש לך מוסך?"); }) as unknown as typeof fetch;
+  const a = new Assistant({ apiKey: "test", coverage, fetchFn: once });
+  assert.equal(await a.ask("תן לי מוסך מורשה של צ'רי"), "באיזה אזור לחפש לך מוסך?");
+  assert.match(bodies[1], /you have not replied yet/);
+
+  const never = (async () => reply("")) as unknown as typeof fetch;
+  const b = new Assistant({ apiKey: "test", coverage, fetchFn: never });
+  assert.match(await b.ask("תן לי מוסך מורשה של צ'רי"), /חסרים לי עוד כמה פרטים/);
+  assert.equal(await b.ask("באר שבע").then(() => "ok"), "ok"); // history stays valid for the next question
+});

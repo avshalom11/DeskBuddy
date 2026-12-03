@@ -83,6 +83,10 @@ export interface AssistantOptions extends ToolContext {
   fetchFn?: typeof fetch; // injectable for tests
 }
 
+const NUDGE =
+  "(Internal note, not from the rep: you have not replied yet. Reply to the rep now in Hebrew: say what you can already tell, and ask for the missing details in one short question, e.g. which area for a garage.)";
+const MISSING_DETAILS_REPLY = "כדי לענות חסרים לי עוד כמה פרטים. תכתוב לי את היצרן והדגם, האזור או העיר, ומה הבעיה, ואני אמשיך מכאן.";
+
 export class Assistant {
   readonly history: Message[] = [];
   /** Tools Claude called during the last ask(), with their results (for download links in the web app). */
@@ -117,6 +121,7 @@ export class Assistant {
         : text,
     });
 
+    let nudged = false;
     for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
       const res = await this.call();
       if (res.usage) {
@@ -130,11 +135,23 @@ export class Assistant {
 
       const toolUses = res.content.filter((b): b is ToolUseBlock => b.type === "tool_use");
       if (res.stop_reason !== "tool_use" || toolUses.length === 0) {
-        return res.content
+        const answer = res.content
           .filter((b): b is TextBlock => b.type === "text")
           .map((b) => b.text)
           .join("\n")
           .trim();
+        if (answer) return answer;
+        // The model ended without a word (it happens when details are missing). Ask once more for a reply.
+        this.history.pop();
+        if (nudged) {
+          this.history.push({ role: "assistant", content: [{ type: "text", text: MISSING_DETAILS_REPLY }] });
+          return MISSING_DETAILS_REPLY;
+        }
+        nudged = true;
+        const last = this.history[this.history.length - 1];
+        const blocks = typeof last.content === "string" ? [{ type: "text", text: last.content } as TextBlock] : last.content;
+        last.content = [...blocks, { type: "text", text: NUDGE } as TextBlock];
+        continue;
       }
 
       const results: ToolResultBlock[] = toolUses.map((t) => {
